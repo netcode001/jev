@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-07",
+    "title": "Show HN: Reduce agent cost without affecting perfermance using typesafe's Jev",
+    "summary": "Hacker News discussion — 3 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
+    "source": "news.ycombinator.com",
+    "url": "https://contextwaise.com",
+    "added": "2026-12-07",
+    "comment_en": "With only three points and no comments, this HN post offers no real evidence that Jev's typed decisions actually cut agent costs without hurting performance, so treat the claim as unverified marketing until developers report benchmarks.",
+    "comment_zh": "这条HN帖子仅获3分且零评论，没有任何实际证据表明Jev的类型化决策真能在不影响性能的前提下降低智能体成本，在开发者公布基准测试前应将其视为未经证实的宣传。"
+  },
+  {
     "date": "2026-11-26",
     "title": "Treg People API powered by TypeSafeAI",
     "summary": "Hacker News discussion — 3 points, 1 comments. Community reaction and first-hand usage reports in the thread.",
