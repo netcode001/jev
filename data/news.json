@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "BlitzRank and Jev with Collin Prather – Weaivate Podcast #152",
+    "summary": "Hacker News discussion — 1 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
+    "source": "news.ycombinator.com",
+    "url": "https://news.ycombinator.com/item?id=50839357",
+    "added": "2026-12-10",
+    "comment_en": "A one-point HN thread is thin evidence, so treat any BlitzRank-plus-Jev workflow claims as anecdotal until independent benchmarks or reproducible examples appear.",
+    "comment_zh": "只有一分的 Hacker News 帖子证据单薄，在出现独立基准测试或可复现示例之前，应把任何 BlitzRank 加 Jev 的工作流说法当作轶事。"
+  },
+  {
     "date": "2026-12-07",
     "title": "Show HN: Reduce agent cost without affecting perfermance using typesafe's Jev",
     "summary": "Hacker News discussion — 3 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
