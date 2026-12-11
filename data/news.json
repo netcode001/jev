@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-10",
+    "title": "Show HN: Using Jev to make Christmas cards",
+    "summary": "Hacker News discussion — 2 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
+    "source": "news.ycombinator.com",
+    "url": "https://news.ycombinator.com/item?id=50844795",
+    "added": "2026-12-11",
+    "comment_en": "A two-point Show HN with zero comments is barely a signal, so treat this Christmas-card experiment as anecdotal rather than evidence that Jev handles real-world typed-decision workloads.",
+    "comment_zh": "一个只有2分、零评论的Show HN几乎算不上信号，因此应把这次圣诞贺卡实验当作个例，而非Jev能胜任真实类型化决策工作负载的证据。"
+  },
+  {
+    "date": "2026-12-10",
     "title": "BlitzRank and Jev with Collin Prather – Weaivate Podcast #152",
     "summary": "Hacker News discussion — 1 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
     "source": "news.ycombinator.com",
