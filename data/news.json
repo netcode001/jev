@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Jev 1.16",
+    "summary": "Hacker News discussion — 5 points, 1 comments. Community reaction and first-hand usage reports in the thread.",
+    "source": "news.ycombinator.com",
+    "url": "https://typesafe.ai/blog/jev-1-16",
+    "added": "2026-12-17",
+    "comment_en": "A five-point thread with a single comment is not evidence of much, so treat Jev 1.16 as unverified until you check the changelog and test it against your own typed-decision pipelines.",
+    "comment_zh": "一个只有五分和一条评论的帖子说明不了什么，在核对更新日志并用自己的类型化决策流程实测之前，Jev 1.16 仍属未经证实。"
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Show HN: Mist – faster than Basalt, smarter than Jev (strings attached)",
+    "summary": "Hacker News discussion — 4 points, 1 comments. Community reaction and first-hand usage reports in the thread.",
+    "source": "news.ycombinator.com",
+    "url": "https://github.com/intentee/mist",
+    "added": "2026-12-17",
+    "comment_en": "A four-point Show HN post is not evidence that Mist outperforms Jev, so developers should demand reproducible benchmarks and check the strings attached before switching typed-decision pipelines.",
+    "comment_zh": "一条仅有四点赞同的 Show HN 帖子不足以证明 Mist 优于 Jev，开发者在迁移类型化决策流水线前应要求可复现的基准测试，并弄清所谓附加条件。"
+  },
+  {
     "date": "2026-12-10",
     "title": "Show HN: Using Jev to make Christmas cards",
     "summary": "Hacker News discussion — 2 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
