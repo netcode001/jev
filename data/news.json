@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Show HN: Metarank – metacritic for electronic goods, with search driven by Jev",
+    "summary": "Hacker News discussion — 1 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
+    "source": "news.ycombinator.com",
+    "url": "https://metarank.co/",
+    "added": "2026-12-19",
+    "comment_en": "A one-point Show HN with zero comments tells you little about Metarank's search quality, but it's a useful reminder that Jev's value depends on how well typed decisions map to messy product data.",
+    "comment_zh": "这个只有1分、零评论的Show HN帖子几乎无法说明Metarank的搜索质量，但它提醒我们：Jev的价值取决于类型化决策能否良好地映射到杂乱的产品数据上。"
+  },
+  {
     "date": "2026-12-17",
     "title": "Jev 1.16",
     "summary": "Hacker News discussion — 5 points, 1 comments. Community reaction and first-hand usage reports in the thread.",
