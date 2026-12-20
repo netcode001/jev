@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Can Jev catch UI bugs better than vision models or a pixel diff?",
+    "summary": "Hacker News discussion — 2 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
+    "source": "news.ycombinator.com",
+    "url": "https://programmingtheloop.com/experiments/visual-checks/",
+    "added": "2026-12-20",
+    "comment_en": "Jev's typed-decision approach could catch UI bugs that pixel diffs miss, but without real benchmarks or usage reports, treat this claim as a hypothesis, not a proven advantage.",
+    "comment_zh": "Jev 的类型化决策方法或许能发现像素差异检测不到的 UI 缺陷，但在缺乏真实基准测试或使用报告的情况下，这只能算一种假设，而非已被证明的优势。"
+  },
+  {
     "date": "2026-12-18",
     "title": "Show HN: Metarank – metacritic for electronic goods, with search driven by Jev",
     "summary": "Hacker News discussion — 1 points, 0 comments. Community reaction and first-hand usage reports in the thread.",
