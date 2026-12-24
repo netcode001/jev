@@ -70,14 +70,69 @@ async function bumpCount(cache, key, max) {
   return { count: n, ok: true };
 }
 
+// A7s non-blocking AI crawler reporting (server-side / edge).
+// Only automated crawlers and Signature-Agent requests are sent; A7S_SECRET_KEY
+// is read from the Worker's environment secret and never exposed to browsers.
+const A7S_AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const A7S_ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+const A7S_SIGNATURE_AGENT = /"https?:\/\/[^"]+"/i;
+const A7S_SKIP_PATH =
+  /^\/(?:api(?:\/|$)|\.env(?:\.|$)|\.git(?:\/|$)|wp-login\.php|wp-admin(?:\/|$)|xmlrpc\.php|phpmyadmin(?:\/|$))/i;
+
+function reportAiCrawler(request, env, ctx, response) {
+  try {
+    const key = env.A7S_SECRET_KEY;
+    if (!key) return;
+    const method = request.method;
+    if (method !== "GET" && method !== "HEAD") return;
+    const url = new URL(request.url);
+    if (A7S_ASSET.test(url.pathname) || A7S_SKIP_PATH.test(url.pathname)) return;
+    const ua = request.headers.get("user-agent") ?? "";
+    const sa = (request.headers.get("signature-agent") ?? "")
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .trim()
+      .slice(0, 256);
+    if (!A7S_AUTOMATED.test(ua) && !A7S_SIGNATURE_AGENT.test(sa)) return;
+    // Cloudflare Pseudo IPv4 "Overwrite headers" must stay disabled.
+    const ip = request.headers.get("cf-connecting-ip")?.trim();
+    const singleIp = ip && !ip.includes(",") && !/\s/.test(ip) ? ip : "";
+    if (!singleIp) return;
+
+    const sent = fetch("https://a7s.ai/api/collect", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        events: [
+          {
+            t: Math.floor(Date.now() / 1000),
+            u: `${url.origin}${url.pathname}`,
+            ua,
+            ip: singleIp,
+            r: request.headers.get("referer") ?? "",
+            st: response.status,
+            ...(sa ? { sa } : {}),
+          },
+        ],
+      }),
+      signal: AbortSignal.timeout(5000),
+    }).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(sent);
+  } catch (e) {
+    // reporting must never affect asset delivery
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
       const url = new URL(request.url);
       if (url.pathname === "/api/systemone") {
         return await handleProxy(request, env);
       }
-      return env.ASSETS.fetch(request);
+      const response = await env.ASSETS.fetch(request);
+      reportAiCrawler(request, env, ctx, response);
+      return response;
     } catch (e) {
       // never leak a Cloudflare 1101 HTML page to clients
       return json({ error: "proxy_error", message: String((e && e.message) || e) }, 500);

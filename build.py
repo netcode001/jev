@@ -39,6 +39,11 @@ GA_SNIPPET = ('  <script async src="https://www.googletagmanager.com/gtag/js?id=
               "    gtag('config', '" + GA_ID + "');\n"
               '  </script>\n')
 
+# A7s privacy-first analytics (single shared <head>, after existing analytics)
+A7S_SNIPPET = ('  <script defer data-site="s_wxkup73r" data-scroll-depth data-outbound-links '
+               'data-url-privacy="standard" referrerpolicy="no-referrer" '
+               'src="https://a7s.ai/js/a7s-privacy.js"></script>\n')
+
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), encoding="utf-8") as _f:
     CSS_CONTENT = _f.read()
 
@@ -175,7 +180,7 @@ def render_page(lang, slug, page, all_pages):
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}"
         crossorigin="anonymous"></script>
-{FONT_LINKS}{GA_SNIPPET}  <style>
+{FONT_LINKS}{GA_SNIPPET}{A7S_SNIPPET}  <style>
 {CSS_CONTENT}
   </style>
 {ld}</head>
